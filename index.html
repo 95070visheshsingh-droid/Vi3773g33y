@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bijli Mitra - Electrical Services</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:#17212b;background:#fff;line-height:1.6}
+.container{width:92%;max-width:1150px;margin:auto}
+header{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid #e5e5e5}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between}
+.logo{color:#0759b7;font-size:24px;font-weight:bold}
+nav{display:flex;gap:25px}nav a{text-decoration:none;color:#222;font-weight:bold}
+.nav-buttons{display:flex;gap:8px}.nav-buttons button{border:0;padding:9px 13px;border-radius:7px;cursor:pointer;font-weight:bold}
+#languageBtn{background:#eaf3ff;color:#0759b7}.login-btn{background:#0759b7;color:#fff}#menuBtn{display:none;background:#eee}
+.hero{padding:90px 0;background:linear-gradient(135deg,#f1f8ff,#fff)}
+.hero-content{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.badge{display:inline-block;padding:7px 15px;border-radius:30px;background:#e5f1ff;color:#0759b7;font-weight:bold}
+.hero h1{font-size:50px;line-height:1.1;margin:20px 0}.hero h1 span{color:#0759b7}
+.hero p{color:#687783;font-size:18px;max-width:550px}
+.location{margin:25px 0;max-width:400px;background:#fff;border:1px solid #d8e0e8;border-radius:8px;padding:5px 10px}
+.location select{width:90%;padding:12px;border:0;outline:0}
+.main-btn{border:0;background:#0759b7;color:#fff;padding:14px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
+.hero-art{width:350px;height:350px;margin:auto;border-radius:50%;background:#eaf4ff;display:flex;justify-content:center;align-items:center;font-size:150px;position:relative}
+.tool{position:absolute;background:#fff;padding:12px;border-radius:50%;font-size:40px;box-shadow:0 8px 25px #0002}.tool1{top:30px;right:20px}.tool2{bottom:30px;left:20px}.tool3{bottom:20px;right:30px}
+.trust{padding:25px 0;border-bottom:1px solid #eee}.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.trust-box{text-align:center}.trust-box .icon{font-size:30px}.trust-box small{display:block;color:#777}
+.section{padding:80px 0}.grey{background:#f7f9fb}.heading{text-align:center;margin-bottom:45px}.heading span{color:#0759b7;font-weight:bold}.heading h2{font-size:36px;margin:8px 0}.heading p{color:#687783}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.service-card{background:#fff;border:1px solid #e1e7ed;border-radius:15px;padding:25px;cursor:pointer;transition:.2s}.service-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #0001}.service-icon{font-size:45px}.service-card h3{margin-top:10px}.service-card p{color:#687783;margin:8px 0 15px}.service-card b{color:#0759b7}
+.electrician-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.electrician-card{background:#fff;border:1px solid #e0e6ec;border-radius:15px;padding:22px;display:flex;gap:15px}.profile{width:75px;height:75px;background:#eaf4ff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;flex-shrink:0}.electrician-card p{font-size:14px}.verified{color:#087bdc}.electrician-card button,.account-card button{margin-top:10px;border:0;background:#0759b7;color:#fff;padding:8px 18px;border-radius:6px;cursor:pointer;font-weight:bold}
+.booking-section{background:#edf6ff}.booking-form{max-width:850px;margin:auto;background:#fff;padding:35px;border-radius:18px;box-shadow:0 15px 40px #0001}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-weight:bold;margin-bottom:6px}input,select,textarea{width:100%;padding:13px;border:1px solid #d5dfe8;border-radius:8px;margin-bottom:18px;font:inherit}textarea{min-height:100px;resize:vertical}.full{width:100%}
+.account-grid{max-width:850px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:25px}.account-card{border:1px solid #e0e7ed;border-radius:15px;padding:30px;text-align:center}.account-icon{font-size:60px}.account-card p{color:#687783;margin:10px 0 20px}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:2000}.modal.show{display:flex}.modal-box{width:92%;max-width:420px;background:#fff;border-radius:15px;padding:30px;position:relative}.close{position:absolute;right:15px;top:10px;background:none;border:0;font-size:28px;cursor:pointer}
+footer{background:#101820;color:#fff;padding:45px 0}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}footer p{color:#c6d0d8;margin-top:6px}.copyright{margin-top:35px;padding-top:20px;border-top:1px solid #29333b;text-align:center;color:#aeb8c0}
+@media(max-width:900px){nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;padding:20px;flex-direction:column}nav.open{display:flex}#menuBtn{display:block}.hero-content{grid-template-columns:1fr}.service-grid,.electrician-grid{grid-template-columns:1fr 1fr}.trust-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.hero{padding:55px 0}.hero h1{font-size:36px}.hero-art{width:270px;height:270px;font-size:110px}.service-grid,.electrician-grid,.account-grid,.trust-grid,.form-row,.footer-grid{grid-template-columns:1fr}.booking-form{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="logo">⚡ Bijli Mitra</div>
+<nav id="navigation"><a href="#home">Home</a><a href="#services">Services</a><a href="#electricians">Electricians</a><a href="#booking">Booking</a><a href="#account">My Account</a></nav>
+<div class="nav-buttons"><button id="languageBtn">हिन्दी</button><button class="login-btn" onclick="openLogin()">Login</button><button id="menuBtn">☰</button></div></div></header>
+
+<section class="hero" id="home"><div class="container hero-content"><div>
+<span class="badge">⚡ Trusted Electrical Service</span><h1>Electrical Service<br><span>at Your Doorstep</span></h1>
+<p>Repairing, Installation, Wiring, Fan, Light और Inverter service के लिए verified electrician book करें।</p>
+<div class="location">📍<select id="location"><option>Select Location</option><option>Bettiah</option><option>Ramgarh</option><option>Kaimur</option><option>Patna</option></select></div>
+<button class="main-btn" onclick="goServices()">Book an Electrician →</button></div>
+<div><div class="hero-art">👨‍🔧<div class="tool tool1">🔧</div><div class="tool tool2">⚡</div><div class="tool tool3">💡</div></div></div></div></section>
+
+<section class="trust"><div class="container trust-grid">
+<div class="trust-box"><div class="icon">🛡️</div><b>Verified Electricians</b><small>Background checked</small></div>
+<div class="trust-box"><div class="icon">⭐</div><b>Top Rated</b><small>Customer reviews</small></div>
+<div class="trust-box"><div class="icon">💰</div><b>Transparent Pricing</b><small>No hidden charges</small></div>
+<div class="trust-box"><div class="icon">⚡</div><b>Quick Service</b><small>Fast response</small></div>
+</div></section>
+
+<section class="section" id="services"><div class="container"><div class="heading"><span>OUR SERVICES</span><h2>What service do you need?</h2><p>अपनी जरूरत के अनुसार service चुनें।</p></div>
+<div class="service-grid">
+<div class="service-card" onclick="chooseService('Electrical Repairing')"><div class="service-icon">🔧</div><h3>Electrical Repairing</h3><p>Switch, socket, wiring और electrical fault repair.</p><b>Book Now →</b></div>
+<div class="service-card" onclick="chooseService('Electrical Installation')"><div class="service-icon">⚡</div><h3>Electrical Installation</h3><p>New electrical equipment installation.</p><b>Book Now →</b></div>
+<div class="service-card" onclick="chooseService('Fan Repair & Installation')"><div class="service-icon">🌀</div><h3>Fan Service</h3><p>Fan repairing, installation और replacement.</p><b>Book Now →</b></div>
+<div class="service-card" onclick="chooseService('Light Installation')"><div class="service-icon">💡</div><h3>Light Service</h3><p>LED, ceiling और decorative light installation.</p><b>Book Now →</b></div>
+<div class="service-card" onclick="chooseService('Wiring Service')"><div class="service-icon">🔌</div><h3>Wiring</h3><p>Home wiring और shop wiring service.</p><b>Book Now →</b></div>
+<div class="service-card" onclick="chooseService('Inverter Service')"><div class="service-icon">🔋</div><h3>Inverter / UPS</h3><p>Inverter installation और maintenance.</p><b>Book Now →</b></div>
+</div></div></section>
+
+<section class="section grey" id="electricians"><div class="container"><div class="heading"><span>PROFESSIONALS</span><h2>Top Electricians</h2><p>Verified professionals near you.</p></div>
+<div class="electrician-grid">
+<div class="electrician-card"><div class="profile">👨‍🔧</div><div><h3>Raj Kumar <span class="verified">✓</span></h3><p>⚡ Home Electrical Expert</p><p>⭐ 4.9 (126 reviews)</p><p>5+ Years Experience</p><button onclick="chooseElectrician('Raj Kumar')">Book</button></div></div>
+<div class="electrician-card"><div class="profile">👨‍🔧</div><div><h3>Aman Electric <span class="verified">✓</span></h3><p>⚡ Wiring Specialist</p><p>⭐ 4.8 (98 reviews)</p><p>4+ Years Experience</p><button onclick="chooseElectrician('Aman Electric')">Book</button></div></div>
+<div class="electrician-card"><div class="profile">👨‍🔧</div><div><h3>Ravi Electrical <span class="verified">✓</span></h3><p>⚡ Installation Expert</p><p>⭐ 4.9 (87 reviews)</p><p>6+ Years Experience</p><button onclick="chooseElectrician('Ravi Electrical')">Book</button></div></div>
+</div></div></section>
+
+<section class="section booking-section" id="booking"><div class="container"><div class="heading"><span>BOOK SERVICE</span><h2>Book Your Electrician</h2><p>घर बैठे electrician booking करें।</p></div>
+<form class="booking-form" id="bookingForm"><div class="form-row">
+<div><label>Customer Name</label><input id="customerName" type="text" placeholder="Your Name" required></div>
+<div><label>Mobile Number</label><input id="customerMobile" type="tel" maxlength="10" placeholder="10 digit mobile" required></div></div>
+<div class="form-row"><div><label>Select Service</label><select id="service" required><option value="">Select Service</option><option>Electrical Repairing</option><option>Electrical Installation</option><option>Fan Repair & Installation</option><option>Light Installation</option><option>Wiring Service</option><option>Inverter Service</option></select></div>
+<div><label>Preferred Date</label><input id="date" type="date" required></div></div>
+<label>Address</label><textarea id="address" placeholder="Complete address" required></textarea>
+<label>Problem / Requirement</label><textarea id="problem" placeholder="Example: Fan not working" required></textarea>
+<button type="submit" class="main-btn full">Confirm Booking</button></form></div></section>
+
+<section class="section" id="account"><div class="container"><div class="heading"><span>MY ACCOUNT</span><h2>Bijli Mitra ID</h2><p>Customer या Electrician के रूप में register करें।</p></div>
+<div class="account-grid"><div class="account-card"><div class="account-icon">👤</div><h3>Customer</h3><p>Customer account बनाकर electrician booking करें।</p><button onclick="createID('customer')">Create Customer ID</button></div>
+<div class="account-card"><div class="account-icon">👨‍🔧</div><h3>Electrician</h3><p>Electrician register करें और jobs प्राप्त करें।</p><button onclick="createID('electrician')">Join as Electrician</button></div></div></div></section>
+
+<div class="modal" id="loginModal"><div class="modal-box"><button class="close" onclick="closeLogin()">×</button><h2>Bijli Mitra Login</h2>
+<input id="loginMobile" type="tel" placeholder="Mobile Number"><input id="loginPassword" type="password" placeholder="Password">
+<button class="main-btn full" onclick="loginUser()">Login</button></div></div>
+
+<footer><div class="container footer-grid"><div><h2>⚡ Bijli Mitra</h2><p>Your trusted electrical service partner.</p></div>
+<div><h3>Services</h3><p>Repairing</p><p>Installation</p><p>Wiring</p><p>Fan Service</p></div>
+<div><h3>Contact</h3><p>📞 +91 XXXXX XXXXX</p><p>📧 support@bijlimitra.in</p></div></div>
+<div class="copyright">© 2026 Bijli Mitra. All Rights Reserved.</div></footer>
+
+<script>
+const menuBtn=document.getElementById("menuBtn"),navigation=document.getElementById("navigation");
+menuBtn.onclick=()=>navigation.classList.toggle("open");
+function goServices(){document.getElementById("services").scrollIntoView({behavior:"smooth"});}
+function chooseService(service){document.getElementById("service").value=service;document.getElementById("booking").scrollIntoView({behavior:"smooth"});}
+function chooseElectrician(name){alert("Electrician Selected:\n\n"+name);document.getElementById("booking").scrollIntoView({behavior:"smooth"});}
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+e.preventDefault();const name=document.getElementById("customerName").value.trim(),mobile=document.getElementById("customerMobile").value.trim(),service=document.getElementById("service").value,date=document.getElementById("date").value;
+if(!/^[0-9]{10}$/.test(mobile)){alert("कृपया सही 10 digit mobile number डालें।");return;}
+const bookingID="BM-BOOK-"+Math.floor(100000+Math.random()*900000);
+const booking={id:bookingID,name,mobile,service,date,address:document.getElementById("address").value,problem:document.getElementById("problem").value,status:"Pending"};
+localStorage.setItem("bijliMitraBooking",JSON.stringify(booking));
+alert("Booking Successful!\n\nBooking ID: "+bookingID+"\nService: "+service+"\nDate: "+date+"\nStatus: Pending");this.reset();
+});
+function createID(type){const prefix=type==="customer"?"BM-CUS-":"BM-ELC-",id=prefix+Math.floor(10000+Math.random()*90000);if(type==="customer")alert("Customer ID Created!\n\n"+id);else alert("Electrician Registration ID:\n\n"+id+"\n\nKYC verification के बाद profile active होगी।");}
+function openLogin(){document.getElementById("loginModal").classList.add("show");}
+function closeLogin(){document.getElementById("loginModal").classList.remove("show");}
+function loginUser(){const mobile=document.getElementById("loginMobile").value,password=document.getElementById("loginPassword").value;if(!/^[0-9]{10}$/.test(mobile)){alert("Valid mobile number डालें।");return;}if(password.length<4){alert("Password कम से कम 4 character का होना चाहिए।");return;}alert("Login Successful!\n\nWelcome to Bijli Mitra ⚡");closeLogin();}
+document.getElementById("languageBtn").onclick=()=>alert("Hindi / English language system ready है।");
+document.getElementById("loginModal").onclick=function(e){if(e.target===this)closeLogin();};
+</script>
+</body>
+</html>
